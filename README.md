@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>Strong passwords, passphrases and PINs — made on your computer, stored nowhere.</b></p>
 
-Gabriel Castiglia · November 20, 2026 · version 3.0.0 · GPL-2.0-only
+Gabriel Castiglia · November 27, 2026 · version 3.1.2 · GPL-2.0-only
 
 English · [Español](README.es.md) · [日本語](README.ja.md)
 
@@ -118,7 +118,8 @@ wiped and anything else you copy is left alone. Switched off, copies stay until 
 ## Updates
 
 Help → Check for Updates asks GitHub for the latest release, and so does a daily check (Help → Check for Updates
-Daily, `CheckUpdates` in the settings). When there is a newer one, one question: Update now, What's new or Later.
+Daily, `CheckUpdates` in the settings; a new install asks once at its first start whether it may). When there is a
+newer one, one question: Update now, What's new or Later.
 Then it all happens alone: the package is downloaded and checked against the release's `SHA256SUMS.txt` (deleted and
 never opened if it does not match); the app inside it must have the same identifier, the version announced and a
 signature that meets the one of the installed app. Forja quits, the new app takes the place of the old one and
@@ -190,8 +191,8 @@ inclusion-exclusion. `check_passwords.py` checks 100,000 standard passwords and 
 characters (chi-square).
 
 `scripts/manual.sh` makes the PDF manuals from the three READMEs and `scripts/capturas.sh` the pictures in
-`docs/img`. `tools/make_icon.py` draws the icon (`icono/icono-1024.png`) and the layer the app tints
-(`assets/icon_layer.wyi`); it needs Python with numpy, opencv-python, scipy and Pillow.
+`docs/img`. The icon (`icono/icono-1024.png`) and the layer the app tints (`assets/icon_layer.wyi`) are drawn from
+`assets/icon.svg` by the author's icon tool.
 
 Forja 3.0.0 was built and checked with:
 
@@ -210,7 +211,7 @@ Forja 3.0.0 was built and checked with:
 |---|---|
 | `Sources/` | The app (Swift, AppKit and SwiftUI) |
 | `Sources/Engine/` | The password engine in C, shared with the Windows version, and the EFF word list |
-| `assets/` | The EFF word list, the anvil engraving with its outline, and the icon layer |
+| `assets/` | The EFF word list, the drawing of the icon (`icon.svg`) and the icon layer |
 | `icono/` | The app icon, 1024 px |
 | `instalador/` | The pages and the script of the installer package |
 | `scripts/` | Build, package, manuals and pictures |
@@ -224,4 +225,4 @@ only (GPL-2.0-only); see [`LICENSE`](LICENSE). It comes with no warranty.
 
 - Passphrase words: the [EFF large word list](https://www.eff.org/dice), by the Electronic Frontier
   Foundation, under CC BY 3.0 US.
-- Icon: the anvil and hammers of the trade card of Elwell and Taylor, smiths of London (c. 1766), British Museum, public domain.
+- Icon: an anvil and hammer drawn for Forja (2026), under the GPL-2.0 like the rest.

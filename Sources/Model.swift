@@ -94,6 +94,9 @@ final class AppModel: ObservableObject {
     /// -clearafter: set the two above for this session: they are saved only when changed in the window.
     var fromArgument = false
     @Published var checkUpdates = true { didSet { save() } }
+    /// No CheckUpdates saved yet (a new install): the first start asks before Forja asks GitHub anything (3.1.0 on
+    /// Windows). Until the answer, the daily check stays off.
+    private(set) var updatesNeverAsked = false
     @Published var theme = ThemeChoice.system { didSet { save(); applyTheme() } }
     @Published var accent = 0 { didSet { save(); Icon.applyToDock(accent: accent) } }
     @Published var lang = Lang.en { didSet { save(); status = T(.stReady) } }
@@ -225,9 +228,11 @@ final class AppModel: ObservableObject {
         var out = [CChar](repeating: 0, count: Int(PW_OUT_MAX))
         var list: [String] = []
         for _ in 0 ..< count {
-            guard pw_make(&o, &out) > 0 else {
+            var why: Int32 = 0
+            guard pw_make_ex(&o, &out, &why) > 0 else {
                 passwords = []; selected = nil
-                status = T(.stRngFail)
+                // the random number generator is blamed only when it really failed; otherwise no draw followed the rules
+                status = why == Int32(PW_FAIL_RNG) ? T(.stRngFail) : extra(.stTriesFail)
                 memset_s(&out, out.count, 0, out.count)
                 return
             }
@@ -312,7 +317,8 @@ final class AppModel: ObservableObject {
         count = int("Count", 5, 1, 50)
         clearClipboard = bool("ClearClipboard", true)
         clearSeconds = int("ClearSeconds", Clipboard.defaultSeconds, Clipboard.range.lowerBound, Clipboard.range.upperBound)
-        checkUpdates = bool("CheckUpdates", true)
+        updatesNeverAsked = d.object(forKey: "CheckUpdates") == nil
+        checkUpdates = updatesNeverAsked ? false : bool("CheckUpdates", true)
         theme = ThemeChoice(rawValue: int("Theme", 0, 0, 2)) ?? .system
         accent = int("Accent", 0, 0, ACCENTS.count - 1)
         lang = Lang(rawValue: int("Language", AppModel.macLanguage.rawValue, 0, Lang.allCases.count - 1)) ?? .en

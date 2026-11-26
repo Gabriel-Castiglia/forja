@@ -321,7 +321,9 @@ struct StrengthView: View {
             let id: S = code == Int32(PW_ERR_NOCLASS) ? .errNoclass : code == Int32(PW_ERR_EMPTYCLASS) ? .errEmptyclass
                 : code == Int32(PW_ERR_NODIGITS) ? .errNodigits : .errTooshort
             let arg = which >= 0 && which < 4 ? m.T(classes[Int(which)]) : ""
-            Text(m.format(id, arg)).font(.system(size: 13, weight: .semibold)).foregroundStyle(p.err.color)
+            // too tight (3.0.1 of the engine): possible, but so few draws follow the rules that one would take too long
+            Text(code == Int32(PW_ERR_TOOTIGHT) ? m.extra(.errTootight) : m.format(id, arg))
+                .font(.system(size: 13, weight: .semibold)).foregroundStyle(p.err.color)
                 .fixedSize(horizontal: false, vertical: true)
         } else {
             let bits = m.entropy

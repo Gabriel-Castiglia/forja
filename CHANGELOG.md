@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.1.2 — 2026-11-27
+
+What Forja for Windows brought in 3.0.1 to 3.1.2, where it applies on the Mac; the two versions share one number again.
+
+- **Generate no longer freezes with very tight rules** (only digits, no repeats and a length of 128 took seconds and
+  then failed). With "no repeats" each character is drawn among all but the one before it, which keeps every valid
+  password exactly as likely; rules that leave so few passwords that drawing one would take too long are refused at
+  once, with a message that says so. When no draw follows the rules, the status line says that instead of blaming
+  the random number generator. The engine is the one of the Windows version, with macOS's own random numbers.
+- **The first start asks before checking for updates**: a new install asks once whether Forja may ask GitHub for a
+  new version every day; until the answer, it asks nothing. Installs that already had the setting keep it.
+- **A new icon**: an anvil and a hammer drawn as a flat picture, cream with a black outline on the chosen colour,
+  with three sparks; it replaces the engraving of an 18th-century trade card and still follows the colour chosen in
+  the settings. The drawing is in `assets/icon.svg`.
+- The release carries `release.sig`, the author's signature of its `SHA256SUMS.txt`, like the Windows apps. Forja for
+  Mac already accepts an update only when the downloaded app is signed as the installed one.
+
 ## 3.0.0 — 2026-11-20
 
 **Wyrmhold is now Forja**, a name easier to remember: the forge, where metal takes shape under the hammer, as each

@@ -148,6 +148,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         up.dailyCheckOn = { [weak self] in self?.m.checkUpdates ?? false }
         if m.persist {
             up.cleanUpAtStart()
+            if m.updatesNeverAsked { DispatchQueue.main.async { self.askAboutUpdates() } }
             DispatchQueue.main.asyncAfter(deadline: .now() + 5) { up.checkDaily() }
         }
 
@@ -363,5 +364,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         view.cacheDisplay(in: view.bounds, to: rep)
         guard let png = rep.representation(using: .png, properties: [:]) else { return false }
         return (try? png.write(to: URL(fileURLWithPath: path))) != nil
+    }
+
+    /// The first start of a new install: asks once whether Forja may ask GitHub for a new version every day (as
+    /// Forja 3.1.0 for Windows). The answer is saved and can be changed in Help → Check for Updates Daily.
+    private func askAboutUpdates() {
+        let a = NSAlert()
+        a.messageText = m.extra(.firstUpdHead)
+        a.informativeText = m.extra(.firstUpdBody)
+        a.addButton(withTitle: m.extra(.firstUpdYes))
+        a.addButton(withTitle: m.extra(.firstUpdNo))
+        m.checkUpdates = a.runModal() == .alertFirstButtonReturn
     }
 }

@@ -3,7 +3,7 @@
 // Date: November 10, 2026
 // SPDX-License-Identifier: GPL-2.0-only
 //
-// assets/icon_layer.wyi, written by tools/make_icon.py, is the drawing without its tile:
+// assets/icon_layer.wyi, drawn from assets/icon.svg by the author's icon tool, is the drawing without its tile:
 // "WYI2", a little-endian uint16 size n, then raw DEFLATE of n * n pixels of five bytes,
 // T K R G B, where the premultiplied pixel is  rgb = RGB + tile * K / 255,  alpha = T.
 // Laying it on the tile colour of an accent gives the icon in that colour; the app shows it

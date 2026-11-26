@@ -57,6 +57,26 @@ enum SelfTest {
         }
         check("icon: twelve colours from the layer", iconOK)
 
+        // Engine of 3.0.1 (Windows): rules that would take too long are refused at once; "no repeats" keeps drawing.
+        var tight = PwOptions()
+        pw_defaults(&tight)
+        tight.mode = Int32(PW_PIN); tight.pinLength = 128; tight.noSequence = 1; tight.noRepeat = 1
+        strncpy(&tight.exclude.0, "3456789", 7)   // a PIN of 0, 1 and 2 only (measured: code 5)
+        let t0 = Date()
+        let tightCode = pw_check(&tight, nil)
+        check("engine: rules that leave almost nothing are refused at once", tightCode == Int32(PW_ERR_TOOTIGHT) && Date().timeIntervalSince(t0) < 1,
+              "code \(tightCode)")
+        var rep = PwOptions()
+        pw_defaults(&rep)
+        rep.mode = Int32(PW_CHARS); rep.length = 64; rep.noRepeat = 1
+        var buf = [CChar](repeating: 0, count: Int(PW_OUT_MAX))
+        var why: Int32 = -1
+        let n = pw_make_ex(&rep, &buf, &why)
+        let made = String(cString: buf)
+        let repeats = zip(made, made.dropFirst()).contains { $0 == $1 }
+        check("engine: no repeats draws a valid password", n == 64 && why == Int32(PW_FAIL_NONE) && !repeats, made)
+        memset_s(&buf, buf.count, 0, buf.count)
+
         // Profiles: applying one is recognised as that one.
         for p in Preset.allCases {
             m.apply(p)

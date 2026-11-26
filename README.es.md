@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>Contraseñas, frases y PIN fuertes — se hacen en tu computadora y no se guardan en ningún lado.</b></p>
 
-Gabriel Castiglia · 20 de noviembre de 2026 · versión 3.0.0 · GPL-2.0-only
+Gabriel Castiglia · 27 de noviembre de 2026 · versión 3.1.2 · GPL-2.0-only
 
 [English](README.md) · Español · [日本語](README.ja.md)
 
@@ -121,7 +121,8 @@ fija para una sesión sin guardarlo.
 ## Actualizaciones
 
 Ayuda → Buscar actualizaciones le pregunta a GitHub por la última versión, y lo mismo hace un chequeo diario (Ayuda →
-Buscar actualizaciones todos los días, `CheckUpdates` en la configuración). Si hay una más nueva, una sola pregunta:
+Buscar actualizaciones todos los días, `CheckUpdates` en la configuración; una instalación nueva pregunta una vez, al
+primer arranque, si puede hacerlo). Si hay una más nueva, una sola pregunta:
 Actualizar ahora, Ver novedades o Más tarde. Después todo pasa solo: el paquete se descarga y se compara con el
 `SHA256SUMS.txt` de la versión (si no coincide se borra sin abrirlo); la app que trae tiene que tener el mismo
 identificador, la versión anunciada y una firma que cumpla la de la app instalada. Forja se cierra, la app nueva
@@ -194,8 +195,8 @@ inclusión-exclusión. `check_passwords.py` revisa 100.000 contraseñas estánda
 parejos (chi cuadrado).
 
 `scripts/manual.sh` hace los manuales PDF a partir de los tres README, y `scripts/capturas.sh` las imágenes de
-`docs/img`. `tools/make_icon.py` dibuja el ícono (`icono/icono-1024.png`) y la capa que la app tiñe
-(`assets/icon_layer.wyi`); necesita Python con numpy, opencv-python, scipy y Pillow.
+`docs/img`. El ícono (`icono/icono-1024.png`) y la capa que la app tiñe (`assets/icon_layer.wyi`) salen de
+`assets/icon.svg` con la herramienta de íconos del autor.
 
 Las herramientas con que se compiló y probó Forja 3.0.0 están en la tabla del
 [README en inglés](README.md#building-from-source).
@@ -206,7 +207,7 @@ Las herramientas con que se compiló y probó Forja 3.0.0 están en la tabla del
 |---|---|
 | `Sources/` | La app (Swift, AppKit y SwiftUI) |
 | `Sources/Engine/` | El motor de contraseñas en C, el mismo de la versión para Windows, y la lista EFF |
-| `assets/` | La lista EFF, el grabado del yunque con su contorno y la capa del ícono |
+| `assets/` | La lista EFF, el dibujo del ícono (`icon.svg`) y la capa del ícono |
 | `icono/` | El ícono de la app, 1024 px |
 | `instalador/` | Las páginas y el script del paquete instalador |
 | `scripts/` | Compilar, empaquetar, manuales e imágenes |
@@ -220,4 +221,4 @@ Copyright (C) 2026 Gabriel Castiglia. Forja es software libre bajo la GNU Genera
 
 - Palabras de las frases: la [lista grande de la EFF](https://www.eff.org/dice), de la Electronic Frontier
   Foundation, bajo CC BY 3.0 US.
-- Ícono: el yunque y los martillos de la tarjeta de Elwell and Taylor, herreros de Londres (c. 1766), British Museum, de dominio público.
+- Ícono: un yunque y un martillo dibujados para Forja (2026), bajo la GPL-2.0 como el resto.

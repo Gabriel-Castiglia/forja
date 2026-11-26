@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>強力なパスワード・パスフレーズ・PIN — このコンピューターで作り、どこにも保存しません。</b></p>
 
-Gabriel Castiglia · 2026年11月20日 · バージョン 3.0.0 · GPL-2.0-only
+Gabriel Castiglia · 2026年11月27日 · バージョン 3.1.2 · GPL-2.0-only
 
 [English](README.md) · [Español](README.es.md) · 日本語
 
@@ -73,7 +73,7 @@ shasum -a 256 Forja-3.0.0.pkg
 
 ## アップデート
 
-ヘルプ → アップデートを確認 で GitHub の最新リリースを確認します。毎日の自動確認もあります(ヘルプ → 毎日自動でアップデートを確認、設定の `CheckUpdates`)。新しいバージョンがあれば、質問は一度だけです: 今すぐアップデート、新機能を見る、後で。あとはすべて自動です。パッケージをダウンロードしてリリースの `SHA256SUMS.txt` と照合し(一致しなければ開かずに削除)、中のアプリが同じ識別子、告知されたバージョン、インストール済みアプリと同じ署名を持つことを確認します。Forja が終了し、新しいアプリが古いアプリと入れ替わって起動します。`/Applications/Forja.app` ではないコピーにはダウンロードページを、別のユーザーがインストールしたものには確認済みのパッケージをインストーラで開きます。
+ヘルプ → アップデートを確認 で GitHub の最新リリースを確認します。毎日の自動確認もあります(ヘルプ → 毎日自動でアップデートを確認、設定の `CheckUpdates`。新しくインストールしたときは、最初の起動で一度だけ確認してよいか尋ねます)。新しいバージョンがあれば、質問は一度だけです: 今すぐアップデート、新機能を見る、後で。あとはすべて自動です。パッケージをダウンロードしてリリースの `SHA256SUMS.txt` と照合し(一致しなければ開かずに削除)、中のアプリが同じ識別子、告知されたバージョン、インストール済みアプリと同じ署名を持つことを確認します。Forja が終了し、新しいアプリが古いアプリと入れ替わって起動します。`/Applications/Forja.app` ではないコピーにはダウンロードページを、別のユーザーがインストールしたものには確認済みのパッケージをインストーラで開きます。
 
 ## 設定
 
@@ -131,7 +131,7 @@ $B -out:/tmp/p.txt -count:100000 && python3 tools/check_passwords.py /tmp/p.txt 
 
 `check_options.py` は 13 の設定でパスワードとエントロピーをプログラムに求め、各パスワードを規則と、各エントロピーを総当たりまたは包除原理で別に数えた値と照合します。`check_passwords.py` は標準のパスワード 100,000 個と、文字の出方の偏り(カイ二乗)を調べます。
 
-`scripts/manual.sh` は 3 つの README から PDF マニュアルを作り、`scripts/capturas.sh` は `docs/img` の画像を作ります。`tools/make_icon.py` はアイコン(`icono/icono-1024.png`)とアプリが色を付けるレイヤー(`assets/icon_layer.wyi`)を描きます。numpy、opencv-python、scipy、Pillow を入れた Python が必要です。
+`scripts/manual.sh` は 3 つの README から PDF マニュアルを作り、`scripts/capturas.sh` は `docs/img` の画像を作ります。アイコン(`icono/icono-1024.png`)とアプリが色を付けるレイヤー(`assets/icon_layer.wyi`)は、作者のアイコン ツールで `assets/icon.svg` から描きます。
 
 Forja 3.0.0 のビルドと確認に使ったツールのバージョンは、[英語の README](README.md#building-from-source) の表にあります。
 
@@ -141,7 +141,7 @@ Forja 3.0.0 のビルドと確認に使ったツールのバージョンは、[�
 |---|---|
 | `Sources/` | アプリ本体(Swift、AppKit、SwiftUI) |
 | `Sources/Engine/` | Windows 版と共通の C のパスワードエンジンと EFF の単語リスト |
-| `assets/` | EFF の単語リスト、金床の版画とその輪郭、アイコンのレイヤー |
+| `assets/` | EFF の単語リスト、アイコンの図(`icon.svg`)、アイコンのレイヤー |
 | `icono/` | アプリのアイコン(1024 px) |
 | `instalador/` | インストーラパッケージのページとスクリプト |
 | `scripts/` | ビルド、パッケージ、マニュアル、画像 |
@@ -153,4 +153,4 @@ Forja 3.0.0 のビルドと確認に使ったツールのバージョンは、[�
 Copyright (C) 2026 Gabriel Castiglia. Forja は GNU 一般公衆利用許諾書 第2版のみ(GPL-2.0-only)のもとで配布されるフリーソフトウェアです。[`LICENSE`](LICENSE) を参照してください。無保証です。
 
 - パスフレーズの単語: Electronic Frontier Foundation の [EFF large word list](https://www.eff.org/dice)(CC BY 3.0 US)。
-- アイコン: ロンドンの鍛冶屋 Elwell and Taylor の商用カード(1766 年ごろ、大英博物館、パブリックドメイン)の金床と槌。
+- アイコン: Forja のために描いた金床と槌 (2026)。ほかと同じく GPL-2.0。
