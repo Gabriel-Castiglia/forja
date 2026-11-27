@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>Strong passwords, passphrases and PINs — made on your computer, stored nowhere.</b></p>
 
-Gabriel Castiglia · November 27, 2026 · version 3.2.0 · GPL-2.0-only
+Gabriel Castiglia · November 27, 2026 · version 3.2.1 · GPL-2.0-only
 
 English · [Español](README.es.md) · [日本語](README.ja.md)
 

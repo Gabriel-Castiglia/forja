@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.1 — 2026-11-27
+
+- *Check for Updates* asked again while a check or an update is under way says so, instead of doing nothing (the
+  update code shared by the Mac apps, as Haul and Citadel for Windows do).
+
 ## 3.2.0 — 2026-11-27
 
 What Forja for Windows brought in 3.2.0, where it applies on the Mac; the two versions share one number again.

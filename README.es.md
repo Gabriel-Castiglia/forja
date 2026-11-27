@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>Contraseñas, frases y PIN fuertes — se hacen en tu computadora y no se guardan en ningún lado.</b></p>
 
-Gabriel Castiglia · 27 de noviembre de 2026 · versión 3.2.0 · GPL-2.0-only
+Gabriel Castiglia · 27 de noviembre de 2026 · versión 3.2.1 · GPL-2.0-only
 
 [English](README.md) · Español · [日本語](README.ja.md)
 
