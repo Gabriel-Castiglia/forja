@@ -54,6 +54,25 @@ final class Clipboard {
         return true
     }
 
+    /// Clearing switched on or off in the window (the switch, or a time picked from the drop-down).
+    /// On: a copy still on the clipboard starts its countdown now, as if it had just been copied; a
+    /// later copy by another program is left alone. Off: a countdown in progress stops and the copy
+    /// stays. Returns the seconds left, 0 when nothing is waiting.
+    @discardableResult
+    func clearingChanged(on: Bool) -> Int {
+        if on {
+            if timer == nil, stillOurs() {
+                secondsLeft = min(max(seconds, Clipboard.range.lowerBound), Clipboard.range.upperBound)
+                timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.tick() }
+            }
+        } else {
+            timer?.invalidate()
+            timer = nil
+            secondsLeft = 0
+        }
+        return secondsLeft
+    }
+
     /// Whether the clipboard still holds our copy. Something else changed it but put back exactly our
     /// text (a clipboard tool, say): it stays ours, under its new change count.
     func stillOurs() -> Bool {

@@ -25,7 +25,7 @@ if [[ ! -L build ]]; then
 fi
 [[ "${FIRMA:-}" == adhoc ]] || source scripts/firma.sh
 
-VERSION="3.1.3"
+VERSION="3.2.0"
 COMPILACION="1"
 FECHA="2026-11-10"
 APP="build/Forja.app"

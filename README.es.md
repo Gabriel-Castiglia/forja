@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>Contraseñas, frases y PIN fuertes — se hacen en tu computadora y no se guardan en ningún lado.</b></p>
 
-Gabriel Castiglia · 27 de noviembre de 2026 · versión 3.1.3 · GPL-2.0-only
+Gabriel Castiglia · 27 de noviembre de 2026 · versión 3.2.0 · GPL-2.0-only
 
 [English](README.md) · Español · [日本語](README.ja.md)
 
@@ -115,7 +115,8 @@ tiempo elegido al lado del interruptor (10 s, 30 s, 1, 2, 5 o 10 minutos; 2 minu
 al salir de Forja o al cerrar la sesión. Se borra solo si el portapapeles sigue teniendo exactamente lo que puso
 Forja: el contador de cambios del portapapeles, o si no un SHA-256 de su texto (el texto nunca se guarda), así que
 el mismo texto devuelto por una herramienta de portapapeles se borra igual y lo que copies después queda intacto.
-Apagado, lo copiado queda hasta que copies otra cosa. `-clearafter:90`, `-clearafter:2m` o `-clearafter:off` lo
+Apagado, lo copiado queda hasta que copies otra cosa, y una cuenta regresiva en curso se detiene. Al encenderlo, o al
+elegir un tiempo, empieza la cuenta de una contraseña ya copiada. `-clearafter:90`, `-clearafter:2m` o `-clearafter:off` lo
 fija para una sesión sin guardarlo.
 
 ## Actualizaciones

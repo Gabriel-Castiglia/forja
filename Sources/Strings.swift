@@ -97,12 +97,16 @@ enum S: Int, CaseIterable {
     case strengthDetailW
     case tipStrength
     case timeInstant
+    case timeSeconds
     case timeMinutes
     case timeHours
     case timeDays
     case timeYears
     case timeCenturies
+    case timeThousands
     case timeMillions
+    case timeBillions
+    case timeTrillions
     case timeForever
     case classLower
     case classUpper
@@ -258,13 +262,17 @@ let STRINGS: [[String]] = [
     ["%d words in the list  ·  guessing it: %@", "リストの単語数 %d  ·  推測にかかる時間: %@", "%d palabras en la lista  ·  adivinarla: %@"],  // strengthDetailW
     ["The entropy counts exactly how many different passwords these settings can produce (every rule included): n bits means 2^n possibilities. The guessing time assumes an attacker with the file trying 100 billion a second. 80 bits or more is very strong.", "エントロピーは、この設定で作れるパスワードの数をすべての規則を含めて正確に数えたものです。n ビットは2^n 通りを意味します。推測時間は、ファイルを持つ攻撃者が毎秒1000億回試す場合の目安です。80ビット以上で非常に強力です。", "La entropía cuenta exactamente cuántas contraseñas distintas pueden salir con esta configuración (con todas las reglas): n bits son 2^n posibilidades. El tiempo supone un atacante con el archivo que prueba 100 mil millones por segundo. 80 bits o más es muy fuerte."],  // tipStrength
     ["instantly", "一瞬", "al instante"],  // timeInstant
+    ["seconds", "数秒", "segundos"],  // timeSeconds
     ["minutes", "数分", "minutos"],  // timeMinutes
     ["hours", "数時間", "horas"],  // timeHours
     ["days to months", "数日〜数か月", "días a meses"],  // timeDays
     ["years", "数年", "años"],  // timeYears
     ["centuries", "数世紀", "siglos"],  // timeCenturies
-    ["millions of years", "数百万年", "millones de años"],  // timeMillions
-    ["longer than the age of the universe", "宇宙の年齢より長い", "más que la edad del universo"],  // timeForever
+    ["thousands of years", "数千年〜数十万年", "miles de años"],  // timeThousands
+    ["millions of years", "数百万年〜数億年", "millones de años"],  // timeMillions
+    ["billions of years", "数十億年〜数千億年", "miles de millones de años"],  // timeBillions
+    ["trillions of years", "数兆年〜数百兆年", "billones de años"],  // timeTrillions
+    ["far longer than the age of the universe", "宇宙の年齢をはるかに超える", "mucho más que la edad del universo"],  // timeForever
     ["the lowercase letters", "小文字", "las minúsculas"],  // classLower
     ["the uppercase letters", "大文字", "las mayúsculas"],  // classUpper
     ["the digits", "数字", "los dígitos"],  // classDigits

@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.2.0 — 2026-11-27
+
+What Forja for Windows brought in 3.2.0, where it applies on the Mac; the two versions share one number again.
+
+- **Changed:** the guessing time under the strength bar now says "seconds" below a minute, adds "thousands of years"
+  between centuries and millions, and above "millions of years" goes on to "billions" and "trillions of years" before
+  "far longer than the age of the universe", in the three languages. The self-test checks every step.
+- **Fixed:** switching "Clear clipboard after" on, or picking a time in its list, now starts the countdown for the
+  password already copied, and switching it off stops a countdown in progress, so the copy stays. Before, a copy kept
+  whatever the switch said when it was made. A copy that another program replaced is still left alone.
+
 ## 3.1.3 — 2026-11-27
 
 - The Spanish texts of the window, the Help and the README address the reader as "tú", in neutral Spanish, as Forja

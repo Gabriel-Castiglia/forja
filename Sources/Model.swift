@@ -86,7 +86,17 @@ final class AppModel: ObservableObject {
 
     @Published var choices = Choices() { didSet { if choices != oldValue { optionsChanged() } } }
     @Published var count = 5 { didSet { if count != oldValue { save(); generate() } } }
-    @Published var clearClipboard = true { didSet { if !fromArgument { save() } } }
+    @Published var clearClipboard = true {
+        didSet {
+            if !fromArgument { save() }
+            // A copy already made follows the switch: its countdown starts or stops (as on Windows 3.2.0).
+            let before = Clipboard.shared.secondsLeft
+            let left = Clipboard.shared.clearingChanged(on: clearClipboard)
+            if !copiedStatus.isEmpty, left != before {
+                status = copiedStatus + (left > 0 ? format(.stClearIn, Int32(left)) : "")
+            }
+        }
+    }
     /// Seconds a copy stays before it is wiped (5 to 3600; 2 minutes by default).
     @Published var clearSeconds = Clipboard.defaultSeconds {
         didSet { Clipboard.shared.seconds = clearSeconds; if !fromArgument { save() } }
@@ -251,12 +261,16 @@ final class AppModel: ObservableObject {
     func guessTime(_ bits: Double) -> S {
         let secs = pow(2.0, bits - 1) / 1e11, year = 3.156e7
         if secs < 1 { return .timeInstant }
+        if secs < 60 { return .timeSeconds }
         if secs < 3600 { return .timeMinutes }
         if secs < 86400 { return .timeHours }
         if secs < year { return .timeDays }
         if secs < 100 * year { return .timeYears }
-        if secs < 1e6 * year { return .timeCenturies }
-        if secs < 1.4e10 * year { return .timeMillions }
+        if secs < 1e3 * year { return .timeCenturies }
+        if secs < 1e6 * year { return .timeThousands }
+        if secs < 1e9 * year { return .timeMillions }
+        if secs < 1e12 * year { return .timeBillions }   // the universe is 1.4e10 years old
+        if secs < 1e15 * year { return .timeTrillions }
         return .timeForever
     }
 

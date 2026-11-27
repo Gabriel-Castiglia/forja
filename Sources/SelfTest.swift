@@ -36,6 +36,12 @@ enum SelfTest {
             else if Set(row.map(specifiers)).count != 1 { check("strings: row \(i) arguments", false, "\(row.map(specifiers))") }
         }
         check("strings: complete and consistent", failures == 0)
+        // The guessing time: every step of the scale, as in Forja for Windows 3.2.0.
+        let steps: [(Double, S)] = [(30, .timeInstant), (40, .timeSeconds), (45, .timeMinutes), (52, .timeHours),
+                                    (60, .timeDays), (65, .timeYears), (72, .timeCenturies), (75, .timeThousands),
+                                    (85, .timeMillions), (95, .timeBillions), (105, .timeTrillions), (122, .timeForever)]
+        let wrong = steps.filter { m.guessTime($0.0) != $0.1 }
+        check("strength: the guessing time goes from seconds up to trillions of years", wrong.isEmpty, "\(wrong.map { $0.0 })")
         let windowsWords = ["Windows", "Ctrl", "Win+", "BCrypt", "APPDATA", ".exe", ".ini"]
         let stray = STRINGS.flatMap { $0 }.filter { s in windowsWords.contains { s.contains($0) } }
         check("strings: nothing left from Windows", stray.isEmpty, stray.first ?? "")
@@ -154,6 +160,19 @@ enum SelfTest {
         _ = cb.copy(sample, clearLater: false)
         cb.wipeAtQuit()
         check("clipboard: with clearing off a copy stays at quit", pb.string(forType: .string) == sample)
+        _ = cb.copy(sample, clearLater: true)
+        check("clipboard: switching clearing off stops the countdown in progress", cb.clearingChanged(on: false) == 0 && cb.secondsLeft == 0)
+        cb.wipeAtQuit()
+        check("clipboard: ...and the copy stays, also at quit", pb.string(forType: .string) == sample)
+        _ = cb.copy(sample, clearLater: false)
+        check("clipboard: switching clearing on starts the countdown of a copy already made", cb.clearingChanged(on: true) == 120)
+        cb.wipeAtQuit()
+        check("clipboard: ...and it goes at quit", pb.string(forType: .string) == nil)
+        _ = cb.copy(sample, clearLater: false)
+        pb.clearContents(); pb.setString("someone else", forType: .string)
+        check("clipboard: switching on leaves another program's copy alone", cb.clearingChanged(on: true) == 0)
+        cb.wipeAtQuit()
+        check("clipboard: ...also at quit", pb.string(forType: .string) == "someone else")
         cb.seconds = AppModel.shared.clearSeconds
         check("clipboard: -clearafter: values", Clipboard.parse("90") == 90 && Clipboard.parse("2m") == 120 &&
               Clipboard.parse("30s") == 30 && Clipboard.parse("off") == 0 && Clipboard.parse("2") == nil &&

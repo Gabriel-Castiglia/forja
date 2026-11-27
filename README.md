@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>Strong passwords, passphrases and PINs — made on your computer, stored nowhere.</b></p>
 
-Gabriel Castiglia · November 27, 2026 · version 3.1.3 · GPL-2.0-only
+Gabriel Castiglia · November 27, 2026 · version 3.2.0 · GPL-2.0-only
 
 English · [Español](README.es.md) · [日本語](README.ja.md)
 
@@ -112,7 +112,8 @@ Every copy is for this Mac only, so Universal Clipboard never sends it to your o
 (10 s, 30 s, 1, 2, 5 or 10 minutes; 2 minutes unless you change it), or at once when Forja quits or the session
 ends. It is wiped only while the clipboard still holds exactly what Forja put there: the pasteboard's change count,
 or else a SHA-256 of its text (the text itself is never kept), so the same text put back by a clipboard tool is still
-wiped and anything else you copy is left alone. Switched off, copies stay until you copy something else.
+wiped and anything else you copy is left alone. Switched off, copies stay until you copy something else, and a
+countdown in progress stops. Switching it on, or picking a time, starts the countdown of a password already copied.
 `-clearafter:90`, `-clearafter:2m` or `-clearafter:off` sets it for one session without saving it.
 
 ## Updates
