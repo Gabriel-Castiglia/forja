@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.3 — 2026-11-27
+
+- The Spanish texts of the window, the Help and the README address the reader as "tú", in neutral Spanish, as Forja
+  for Windows does since 3.2.0: "Elige el tipo arriba", "Ajusta las opciones", "escribir" instead of "tipear" and
+  "aquí" instead of "acá". The texts that Forja for Windows has too are now word for word the same.
+
 ## 3.1.2 — 2026-11-27
 
 What Forja for Windows brought in 3.0.1 to 3.1.2, where it applies on the Mac; the two versions share one number again.
