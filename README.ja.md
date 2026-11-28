@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>強力なパスワード・パスフレーズ・PIN — このコンピューターで作り、どこにも保存しません。</b></p>
 
-Gabriel Castiglia · 2026年11月27日 · バージョン 3.2.1 · GPL-2.0-only
+Gabriel Castiglia · 2026年11月28日 · バージョン 3.2.2 · GPL-2.0-only
 
 [English](README.md) · [Español](README.es.md) · 日本語
 

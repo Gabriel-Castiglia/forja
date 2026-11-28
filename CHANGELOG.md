@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.2 — 2026-11-28
+
+- **VoiceOver**: the list of passwords, the save and copy buttons, the length slider, the number boxes and the count
+  stepper have names, as Narrator reads them on Windows. Before, none had one.
+
 ## 3.2.1 — 2026-11-27
 
 - *Check for Updates* asked again while a check or an update is under way says so, instead of doing nothing (the

@@ -133,6 +133,7 @@ struct NumberField: View {
     let value: Int
     let range: ClosedRange<Int>
     let set: (Int) -> Void
+    var name = ""                 // what VoiceOver reads, as Narrator reads on Windows
     /// @State needs a compiler plugin that comes only with Xcode; a small object does the same.
     final class Box: ObservableObject { @Published var text = "" }
     @StateObject private var box = Box()
@@ -140,6 +141,7 @@ struct NumberField: View {
 
     var body: some View {
         TextField("", text: $box.text)
+            .accessibilityLabel(name)
             .multilineTextAlignment(.center)
             .frame(width: 46)
             .textFieldStyle(.roundedBorder)
@@ -195,10 +197,11 @@ struct SettingsCard: View {
             Text(m.T(label)).frame(width: 84, alignment: .leading)
             Slider(value: Binding(get: { Double(min(value, sliderHi)) }, set: { set(Int($0.rounded())) }),
                    in: Double(lo) ... Double(sliderHi), step: 1)
-            NumberField(value: value, range: lo ... hi, set: set)
+                .accessibilityLabel(m.T(label))
+            NumberField(value: value, range: lo ... hi, set: set, name: m.T(label))
             Text(m.T(.lblCount)).padding(.leading, 12)
-            NumberField(value: m.count, range: 1 ... 50) { m.count = $0 }
-            Stepper("", value: $m.count, in: 1 ... 50).labelsHidden()
+            NumberField(value: m.count, range: 1 ... 50, set: { m.count = $0 }, name: m.T(.lblCount))
+            Stepper("", value: $m.count, in: 1 ... 50).labelsHidden().accessibilityLabel(m.T(.lblCount))
         }
     }
 
@@ -376,9 +379,9 @@ struct ListCard: View {
                 .labelsHidden().pickerStyle(.menu).controlSize(.small).fixedSize()
                 .help(m.extra(.tipClearTime))
                 Button { m.saveAll() } label: { Image(systemName: "square.and.arrow.down") }
-                    .buttonStyle(.borderless).help(m.T(.tipSave)).disabled(m.passwords.isEmpty)
+                    .buttonStyle(.borderless).help(m.T(.tipSave)).accessibilityLabel(m.T(.menuSave)).disabled(m.passwords.isEmpty)
                 Button { m.copyAll() } label: { Image(systemName: "doc.on.doc") }
-                    .buttonStyle(.borderless).help(m.T(.tipCopyall)).disabled(m.passwords.isEmpty)
+                    .buttonStyle(.borderless).help(m.T(.tipCopyall)).accessibilityLabel(m.T(.menuCopyall)).disabled(m.passwords.isEmpty)
             }
             ScrollViewReader { proxy in
                 ScrollView {
@@ -388,6 +391,7 @@ struct ListCard: View {
                         }
                     }
                 }
+                .accessibilityLabel(m.T(.cardList))
                 .onChange(of: m.selected) { _, s in if let s { proxy.scrollTo(s) } }
             }
             .focusable()
@@ -425,7 +429,7 @@ struct Row: View {
                 .lineLimit(1).truncationMode(.tail)
             Spacer(minLength: 8)
             Button { m.copy(index) } label: { Image(systemName: "doc.on.doc") }
-                .buttonStyle(.borderless).foregroundStyle(p.hint.color).help(m.extra(.copyOne))
+                .buttonStyle(.borderless).foregroundStyle(p.hint.color).help(m.extra(.copyOne)).accessibilityLabel(m.extra(.copyOne))
         }
         .padding(.horizontal, 8).padding(.vertical, 5)
         .background(RoundedRectangle(cornerRadius: 6).fill(sel ? p.accentSoft.color : Color.clear))
