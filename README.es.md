@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>Contraseñas, frases y PIN fuertes — se hacen en tu computadora y no se guardan en ningún lado.</b></p>
 
-Gabriel Castiglia · 5 de diciembre de 2026 · versión 3.2.3 · GPL-2.0-only
+Gabriel Castiglia · 5 de diciembre de 2026 · versión 3.2.4 · GPL-2.0-only
 
 [English](README.md) · Español · [日本語](README.ja.md)
 
@@ -41,7 +41,7 @@ pudo verificar…»). Abre Configuración del Sistema → Privacidad y seguridad
 versión puedes comprobar la descarga antes:
 
 ```
-shasum -a 256 Forja-3.0.0.pkg
+shasum -a 256 Forja-3.2.4.pkg
 ```
 
 Para desinstalarlo, cierra Forja, arrastra `/Applications/Forja.app` a la papelera y, si quieres borrar
@@ -125,7 +125,7 @@ Ayuda → Buscar actualizaciones le pregunta a GitHub por la última versión, y
 Buscar actualizaciones todos los días, `CheckUpdates` en la configuración; una instalación nueva pregunta una vez, al
 primer arranque, si puede hacerlo). Si hay una más nueva, una sola pregunta:
 Actualizar ahora, Ver novedades o Más tarde. Después todo pasa solo: el paquete se descarga y se compara con el
-`SHA256SUMS.txt` de la versión (si no coincide se borra sin abrirlo); la app que trae tiene que tener el mismo
+`SHA256SUMS.txt` de la versión y con la firma del autor (el `.pkg.sig` del paquete, o `release.sig` en una versión anterior) (si no coincide se borra sin abrirlo); la app que trae tiene que tener el mismo
 identificador, la versión anunciada y una firma que cumpla la de la app instalada. Forja se cierra, la app nueva
 ocupa el lugar de la vieja y se abre. Una copia que no es `/Applications/Forja.app` recibe la página de descarga;
 una instalada por otro usuario abre el paquete ya comprobado en el Instalador.

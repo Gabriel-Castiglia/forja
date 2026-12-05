@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>Strong passwords, passphrases and PINs — made on your computer, stored nowhere.</b></p>
 
-Gabriel Castiglia · December 5, 2026 · version 3.2.3 · GPL-2.0-only
+Gabriel Castiglia · December 5, 2026 · version 3.2.4 · GPL-2.0-only
 
 English · [Español](README.es.md) · [日本語](README.ja.md)
 
@@ -41,7 +41,7 @@ could not verify…"). Open System Settings → Privacy & Security, scroll to th
 check the download first:
 
 ```
-shasum -a 256 Forja-3.0.0.pkg
+shasum -a 256 Forja-3.2.4.pkg
 ```
 
 To uninstall, quit Forja, drag `/Applications/Forja.app` to the Trash and, to remove the settings too,
@@ -121,7 +121,7 @@ countdown in progress stops. Switching it on, or picking a time, starts the coun
 Help → Check for Updates asks GitHub for the latest release, and so does a daily check (Help → Check for Updates
 Daily, `CheckUpdates` in the settings; a new install asks once at its first start whether it may). When there is a
 newer one, one question: Update now, What's new or Later.
-Then it all happens alone: the package is downloaded and checked against the release's `SHA256SUMS.txt` (deleted and
+Then it all happens alone: the package is downloaded and checked against the release's `SHA256SUMS.txt` and the author's signature (the package's own `.pkg.sig`, or `release.sig` in an older release) (deleted and
 never opened if it does not match); the app inside it must have the same identifier, the version announced and a
 signature that meets the one of the installed app. Forja quits, the new app takes the place of the old one and
 opens. A copy that is not `/Applications/Forja.app` is offered the download page; one installed by another user

@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.4 — 2026-12-05
+
+- **Updates check the author's signature**, as the Windows versions do since 30-nov-2026: the package's own
+  `Forja-<version>.pkg.sig` over its bytes, or, in a release made before it existed, `release.sig` over its
+  `SHA256SUMS.txt`; a release with neither is not installed. Before, the package was checked only against its
+  checksum list and the app inside it against this app's code signature, and when this user cannot replace the app
+  the package went to Installer with the checksum alone.
+- The manual's pictures were taken again with this version (they showed 3.0.0).
+
 ## 3.2.3 — 2026-12-05
 
 Spanish texts, as in Forja 3.2.2 for Windows. Passwords are made exactly as in 3.2.2.
