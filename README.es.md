@@ -3,7 +3,7 @@
 <h1 align="center">Forja</h1>
 <p align="center"><b>Contraseñas, frases y PIN fuertes — se hacen en tu computadora y no se guardan en ningún lado.</b></p>
 
-Gabriel Castiglia · 28 de noviembre de 2026 · versión 3.2.2 · GPL-2.0-only
+Gabriel Castiglia · 5 de diciembre de 2026 · versión 3.2.3 · GPL-2.0-only
 
 [English](README.md) · Español · [日本語](README.ja.md)
 
@@ -71,7 +71,7 @@ escribirse. Eliges qué tipos usar (a–z, A–Z, 0–9, símbolos) y qué símb
 Los 32, Mínimos (`- _ .`) o Los míos. Las opciones son Sin parecidos (saca `0 O 1 l I` y, entre los símbolos,
 la barra, el acento grave y las dos comillas), Sin repetir seguidos, Empezar con letra, y Excluir para cualquier
 otro carácter. Cada tipo encendido aparece al menos una vez. Una frase (3 a 12 palabras) toma palabras al azar
-de la lista EFF de 7776, como `Copper-Showroom-Wrecking7-Salute`: es más larga, pero mucho más fácil de recordar
+de la lista de la EFF de 7776, como `Copper-Showroom-Wrecking7-Salute`: es más larga, pero mucho más fácil de recordar
 o de escribir en un teléfono. Seis palabras dan unos 80 bits. Un PIN son solo dígitos, con la opción de no
 repetir vecinos ni hacer seguidillas como 123 o 987; es seguro solo donde los intentos fallidos están
 limitados, como en tarjetas, teléfonos y cerraduras.
@@ -151,7 +151,7 @@ $W -entropy:bits.txt -len:16 -classes:lud
 |---|---|
 | `-out:ARCHIVO` | escribe las contraseñas, una por línea (el archivo lo puede leer solo tu usuario) |
 | `-entropy:ARCHIVO` | escribe `bits pool check` de la configuración |
-| `-count:N` | cuántas (5 por defecto, hasta 100.000) |
+| `-count:N` | cuántas (5 por defecto, hasta 100 000) |
 | `-mode:chars\|words\|pin` | el tipo |
 | `-len:N`, `-words:N` | largo, o cantidad de palabras |
 | `-classes:luds` | minúsculas, mayúsculas, dígitos, símbolos |
@@ -192,7 +192,7 @@ $B -out:/tmp/p.txt -count:100000 && python3 tools/check_passwords.py /tmp/p.txt 
 
 `check_options.py` le pide al programa contraseñas y su entropía en trece configuraciones, y compara cada
 contraseña con las reglas y cada entropía con una cuenta hecha por separado, por fuerza bruta o
-inclusión-exclusión. `check_passwords.py` revisa 100.000 contraseñas estándar y que sus caracteres salgan
+inclusión-exclusión. `check_passwords.py` revisa 100 000 contraseñas estándar y que sus caracteres salgan
 parejos (chi cuadrado).
 
 `scripts/manual.sh` hace los manuales PDF a partir de los tres README, y `scripts/capturas.sh` las imágenes de
@@ -207,8 +207,8 @@ Las herramientas con que se compiló y probó Forja 3.0.0 están en la tabla del
 | Carpeta | Contenido |
 |---|---|
 | `Sources/` | La app (Swift, AppKit y SwiftUI) |
-| `Sources/Engine/` | El motor de contraseñas en C, el mismo de la versión para Windows, y la lista EFF |
-| `assets/` | La lista EFF, el dibujo del ícono (`icon.svg`) y la capa del ícono |
+| `Sources/Engine/` | El motor de contraseñas en C, el mismo de la versión para Windows, y la lista de la EFF |
+| `assets/` | La lista de la EFF, el dibujo del ícono (`icon.svg`) y la capa del ícono |
 | `icono/` | El ícono de la app, 1024 px |
 | `instalador/` | Las páginas y el script del paquete instalador |
 | `scripts/` | Compilar, empaquetar, manuales e imágenes |

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.2.3 — 2026-12-05
+
+Spanish texts, as in Forja 3.2.2 for Windows. Passwords are made exactly as in 3.2.2.
+
+- **Changed:** Spanish: «la lista de la EFF» in the window, in About and in the README, and 100 000 written with a
+  space in the README.
+
 ## 3.2.2 — 2026-11-28
 
 - **VoiceOver**: the list of passwords, the save and copy buttons, the length slider, the number boxes and the count
